@@ -13,10 +13,10 @@ def parse_command(line: str) -> List[str]:
     따옴표 안의 역슬래시는 큰따옴표와 역슬래시만 이스케이프한다.
     상태 두 개(따옴표 내부, 토큰 시작 여부)로 단순하게 해석한다.
     """
-    tokens: List[str] = []
-    chars: List[str] = []
-    quoted = False
-    started = False
+    tokens: List[str] = [] # 토큰을 저장
+    chars: List[str] = []  # 토큰을 구성하는 문자
+    quoted = False  # 큰 따옴표 안이면 True
+    started = False # 토큰이 시작되면 True
     index = 0
     while index < len(line):
         char = line[index]
