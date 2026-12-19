@@ -342,9 +342,12 @@ OK
 > **관찰:** 응답 헤더의 `Server`가 `nginx/1.28.3`에서 `Caddy`로 바뀌었다. SG 입장에서는 80 뒤에 호스트 프로세스가 있든 컨테이너가 있든 구분하지 않는다. **SG는 인스턴스(ENI) 단위**로 동작하기 때문이다.
 > 상태 페이지의 "웹 서버" 칸도 수집기가 자동으로 `docker: caddy:2-alpine · Up …`으로 바꿔 보여 준다.
 
-<!-- TODO: 브라우저로 찍어 저장 -->
-![docker ps](assets/docker-ps.png)
-![외부 접속 (컨테이너)](assets/health-external-docker.png)
+**검증 스크린샷**
+
+![docker ps — 컨테이너 Up, 0.0.0.0:80->80/tcp](assets/docker-ps.png)
+![외부 /health — Server: Caddy](assets/health-external-docker.png)
+
+> 마지막 줄의 `OK%`에서 `%`는 응답 본문이 아니라 zsh 표시다. Caddy의 `respond`는 끝에 줄바꿈 없이 `OK`(2바이트)만 보내서, zsh가 "줄바꿈 없이 끝났다"는 뜻으로 `%`를 붙인다.
 
 ---
 
