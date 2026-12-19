@@ -1,0 +1,16 @@
+# 보너스 2 (Docker) 용 Caddy 설정 — EC2의 ~/Caddyfile 로 복사해 컨테이너에 마운트한다.
+# - "/"            : /srv (= 호스트 /var/www/html) 의 상태 페이지
+# - "/health"      : 고정 문자열 "OK" + 200
+# - "/status.json" : 수집기가 30초마다 갱신 → 캐시 금지
+# 보너스 1 (HTTPS) 단계에서 맨 아래에 "<도메인> { import site }" 블록을 추가한다 (mission_commands.sh STEP 6).
+
+(site) {
+	respond /health "OK" 200
+	header /status.json Cache-Control "no-store"
+	root * /srv
+	file_server
+}
+
+:80 {
+	import site
+}

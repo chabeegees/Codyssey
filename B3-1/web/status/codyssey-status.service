@@ -1,0 +1,6 @@
+[Unit]
+Description=Codyssey AWS resource status collector (writes status.json)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/codyssey-status.sh
